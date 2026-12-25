@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jordan-X-Award | 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--gold:#d8b66c;--gold2:#f0d99e;--bg:#090909;--panel:#151515;--muted:#aaa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font-family:'Cairo',sans-serif}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #302719;background:#0c0c0c}
+.logo{font-family:Arial,sans-serif;font-size:20px;font-weight:900;letter-spacing:1px;color:var(--gold);direction:ltr}
+.year{font-size:13px;color:#c9c0ae}
+.hero{text-align:center;padding:85px 20px 75px;background:radial-gradient(ellipse at 50% 0%,#46351c 0%,#17120b 35%,#090909 72%)}
+.eyebrow{font-family:Arial,sans-serif;color:var(--gold);letter-spacing:4px;font-size:12px;direction:ltr}
+h1{font-size:clamp(38px,7vw,70px);line-height:1.35;margin:20px 0 12px;font-weight:900}
+h1 span{color:var(--gold)}
+.hero p{color:#c1b9aa;margin:0 auto;max-width:560px}
+.gold-button{margin-top:28px;background:linear-gradient(135deg,var(--gold2),#b58b3f);color:#15110a;padding:13px 30px;border:0;border-radius:7px;font:800 15px 'Cairo';cursor:pointer}
+.gold-button:hover{filter:brightness(1.08)}
+.section{max-width:1120px;margin:auto;padding:55px 22px}
+.section h2{text-align:center;font-size:29px;margin:0}
+.section h2 span{color:var(--gold)}
+.desc{text-align:center;color:#918b80;font-size:13px;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px;margin-top:35px}
+.card{background:linear-gradient(155deg,#1b1b1b,#101010);border:1px solid #382e1d;border-radius:14px;padding:24px 18px;text-align:center;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#292929}
+.card h3{margin:13px 0 1px;font-size:17px}
+.handle{direction:ltr;color:#9d9689;font:13px Arial,sans-serif}
+.vote-count{color:var(--gold);margin:15px 0 10px;font-size:13px}
+.vote-button{width:100%;padding:10px;background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:6px;font:700 14px 'Cairo';cursor:pointer}
+.vote-button:disabled{opacity:.45;cursor:not-allowed}
+.note{max-width:760px;margin:30px auto 0;padding:14px 17px;border:1px solid #4a3b22;border-radius:9px;color:#b8ad98;background:#17130d;font-size:12px;line-height:1.9;text-align:center}
+footer{text-align:center;border-top:1px solid #302719;padding:25px;color:#777;font-size:12px}
+@media(max-width:560px){header{padding:0 5%}.logo{font-size:16px}.hero{padding:65px 16px}.section{padding:42px 16px}}
+</style>
+</head>
+<body>
+<header><div class="logo">JORDAN-X-AWARD</div><div class="year">جوائز 2026</div></header>
+<section class="hero">
+  <div class="eyebrow">JORDANIAN X AWARDS</div>
+  <h1>مين <span>توب ون</span><br>بتايم الأردن؟</h1>
+  <p>مسابقة لتكريم أبرز المغردين الأردنيين لعام 2026</p>
+  <button class="gold-button" onclick="document.getElementById('contestants').scrollIntoView({behavior:'smooth'})">استكشف المتنافسين</button>
+</section>
+<section class="section" id="contestants">
+  <h2>المتنافسون <span>2026</span></h2>
+  <p class="desc">قائمة المتنافسين — سيتم إضافة الأسماء والصور الرسمية لاحقاً</p>
+  <div class="grid" id="cards"></div>
+  <div class="note">هذه نسخة معاينة للتصميم فقط. التصويت هنا غير مفعّل، ولا يتم تسجيل أي أصوات. قبل إطلاق المسابقة للعامة سنربط تسجيل الدخول وقاعدة بيانات تمنع تكرار التصويت وتعرض النتائج الحقيقية.</div>
+</section>
+<footer>JORDAN-X-AWARD © 2026<br><br>جوائز التايم الأردني</footer>
+<script>
+const contestants = Array.from({length:15},(_,i)=>({
+  name:`المتنافس ${i+1}`,
+  username:`@contestant${i+1}`,
+  image:''
+}));
+const cards=document.getElementById('cards');
+contestants.forEach(person=>{
+  const card=document.createElement('article');
+  card.className='card';
+  const img=document.createElement('img');
+  img.className='avatar'; img.alt='صورة المتنافس';
+  img.src=person.image || `https://placehold.co/100x100/292929/d8b66c?text=${cards.children.length+1}`;
+  const name=document.createElement('h3'); name.textContent=person.name;
+  const handle=document.createElement('div'); handle.className='handle'; handle.textContent=person.username;
+  const count=document.createElement('div'); count.className='vote-count'; count.textContent='التصويت غير مفعّل';
+  const button=document.createElement('button'); button.className='vote-button'; button.textContent='قريباً'; button.disabled=true;
+  card.append(img,name,handle,count,button); cards.appendChild(card);
+});
+</script>
+</body>
+</html>
