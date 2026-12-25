@@ -3,107 +3,334 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>إدارة Jordan-X-Award</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JORDAN-X-AWARD 2026 | جوائز الأردن</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#090909;
- color:#fff;
- font-family:Arial,sans-serif;
-}
-header{
- background:#151515;
- border-bottom:1px solid #b58b3f;
- padding:22px;
- color:#e4c477;
- font-size:23px;
- font-weight:bold;
-}
-main{
- max-width:1000px;
- margin:35px auto;
- padding:20px;
-}
-h1{color:#e4c477}
-.note{
- background:#211b10;
- border:1px solid #b58b3f;
- padding:16px;
- border-radius:10px;
- line-height:1.8;
-}
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:18px;
- margin-top:30px;
-}
-.card{
- background:#171717;
- border:1px solid #393027;
- padding:25px;
- border-radius:12px;
-}
-.card h3{color:#e4c477}
-.number{
- font-size:30px;
- font-weight:bold;
-}
-button{
- background:linear-gradient(135deg,#f0d99e,#b58b3f);
- color:#17100a;
- border:0;
- padding:13px 20px;
- border-radius:7px;
- font-weight:bold;
- cursor:pointer;
-}
-footer{
- text-align:center;
- color:#888;
- padding:30px;
-}
+body{margin:0;background:#090909;color:white;font-family:Cairo,sans-serif}
+header{padding:20px 6%;border-bottom:1px solid #49391f;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{color:#d8b66c;font:bold 21px Arial;direction:ltr}
+.year{color:#d8b66c}
+.hero{text-align:center;padding:75px 15px;background:radial-gradient(ellipse at top,#49391f,#090909 70%)}
+.hero small{color:#d8b66c;letter-spacing:3px;direction:ltr}
+h1{font-size:clamp(35px,7vw,65px);margin:20px 0}
+h1 span,.section h2 span{color:#d8b66c}
+.hero p{color:#aaa}
+button{font-family:inherit;cursor:pointer}
+.gold{background:#d8b66c;color:#111;border:0;border-radius:6px;padding:12px 24px;font-weight:800}
+.section{max-width:1100px;margin:auto;padding:45px 20px}
+.section h2{text-align:center}
+.desc{text-align:center;color:#999;font-size:13px}
+.status{text-align:center;background:#151515;border:1px solid #49391f;border-radius:12px;padding:20px;margin:25px auto;max-width:650px}
+.status strong{display:block;color:#d8b66c;font-size:23px}
+.timer{font-size:30px;color:#d8b66c;font-weight:900;direction:ltr}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:30px}
+.card{background:#151515;border:1px solid #49391f;border-radius:12px;padding:22px;text-align:center}
+.avatar{width:100px;height:100px;border-radius:50%;border:2px solid #d8b66c;object-fit:cover;background:#292929}
+.card h3{margin:12px 0 4px}
+.handle{color:#999;direction:ltr;font:13px Arial}
+.vote{width:100%;padding:11px;background:transparent;border:1px solid #d8b66c;color:#d8b66c;border-radius:5px;margin-top:15px}
+.vote:disabled{opacity:.4;cursor:not-allowed}
+.count{color:#d8b66c;font-size:13px;margin-top:10px}
+.note{text-align:center;color:#9e927d;font-size:12px}
+.admin-box{background:#171717;border:1px solid #d8b66c;border-radius:12px;padding:22px;margin:25px auto;max-width:700px}
+.admin-box h2{text-align:center;color:#d8b66c}
+.admin-box input{width:100%;padding:12px;margin:8px 0;background:#090909;color:white;border:1px solid #66502b;border-radius:6px;font-family:inherit}
+.admin-box button{padding:10px 18px;margin:5px;background:#d8b66c;color:#111;border:0;border-radius:5px;font-weight:bold}
+.admin-person{padding:12px;border-bottom:1px solid #49391f;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.admin-person button{background:#9c3333;color:white}
+.preview{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid #d8b66c;display:none;margin:10px auto}
+footer{text-align:center;padding:25px;border-top:1px solid #49391f;color:#777;font-size:12px}
+.hidden{display:none}
 </style>
 </head>
 <body>
 
-<header>JORDAN-X-AWARD | لوحة الإدارة</header>
+<header>
+ <div class="logo">JORDAN-X-AWARD</div>
+ <div class="year">جوائز الأردن 2026</div>
+</header>
 
-<main>
-<h1>مرحباً بك في لوحة الإدارة 👑</h1>
+<section class="hero">
+ <small>JORDANIAN X AWARDS 2026</small>
+ <h1>مين <span>توب ون</span><br>بتايم الأردن؟</h1>
+ <p>مسابقة تكريم أبرز المغردين والمغردات الأردنيين لعام 2026</p>
+ <button class="gold" onclick="document.getElementById('contestants').scrollIntoView({behavior:'smooth'})">استكشف المرشحين</button>
+</section>
 
-<div class="note">
-<strong>تنبيه:</strong>
-هذه واجهة أولية للوحة التحكم.
-لن يتم تفعيل إدارة المتنافسين أو التصويت
-قبل إعداد تسجيل دخول آمن وربط قاعدة البيانات.
-</div>
+<section class="section">
+ <div class="status">
+  <strong id="statusText">التصويت لم يبدأ بعد</strong>
+  <div class="timer" id="timer">24:00:00</div>
+  <p id="statusDesc" class="desc">انتظر إعلان بدء التصويت</p>
+ </div>
+</section>
 
-<div class="cards">
-<div class="card">
-<h3>المتنافسون</h3>
-<div class="number">15</div>
-<p>عدد المتنافسين المستهدف</p>
-</div>
+<section class="section" id="contestants">
+ <h2>المرشحون <span>2026</span></h2>
+ <p class="desc">صوّت لمرشحك المفضل</p>
+ <div class="grid" id="cards"></div>
+ <p class="note">يسمح هذا الإصدار بصوت واحد لكل متصفح.</p>
+</section>
 
-<div class="card">
-<h3>التصويت</h3>
-<div class="number">مغلق</div>
-<p>بانتظار تجهيز نظام التصويت الآمن</p>
-</div>
+<section class="section">
+ <div class="admin-box">
+  <h2>لوحة إدارة المسابقة</h2>
+  <p class="desc">إدارة محلية غير محمية — لا تنشرها باعتبارها لوحة آمنة.</p>
 
-<div class="card">
-<h3>النتائج</h3>
-<div class="number">—</div>
-<p>ستظهر النتائج بعد تفعيل التصويت</p>
-</div>
-</div>
+  <input id="adminName" placeholder="اسم المرشح">
+  <input id="adminUser" placeholder="حساب X">
+  <label>صورة المرشح من جهازك</label>
+  <input type="file" id="adminImage" accept="image/*" onchange="previewImage(event)">
+  <img id="imagePreview" class="preview" alt="معاينة الصورة">
 
-</main>
+  <button onclick="addContestant()">إضافة مرشح</button>
+  <div id="adminList"></div>
 
-<footer>Jordan-X-Award © 2026</footer>
+  <hr style="border-color:#49391f;margin:25px 0">
 
+  <h2>التحكم بالتصويت</h2>
+  <button onclick="startVoting()">بدء التصويت - 24 ساعة</button>
+  <button onclick="stopVoting()">إيقاف التصويت</button>
+  <button onclick="resetVoting()">إعادة ضبط المسابقة</button>
+ </div>
+</section>
+
+<footer>JORDAN-X-AWARD © 2026</footer>
+
+<script>
+const KEY="jxa_people_v1";
+const VOTE_KEY="jxa_voted_v1";
+const STATE_KEY="jxa_state_v1";
+
+const starter=Array.from({length:15},(_,i)=>({
+ id:i+1,
+ name:"المرشح "+(i+1),
+ username:"@contestant"+(i+1),
+ image:"",
+ votes:0
+}));
+
+function load(key,fallback){
+ try{
+  const value=JSON.parse(localStorage.getItem(key));
+  return value===null?fallback:value;
+ }catch(e){return fallback}
+}
+
+let people=load(KEY,starter);
+let state=load(STATE_KEY,{start:null,end:null,active:false});
+let voted=localStorage.getItem(VOTE_KEY)==="yes";
+
+function savePeople(){
+ localStorage.setItem(KEY,JSON.stringify(people));
+ render();
+}
+
+function saveState(){
+ localStorage.setItem(STATE_KEY,JSON.stringify(state));
+ updateStatus();
+ render();
+}
+
+function startVoting(){
+ if(state.active && Date.now()<state.end){
+  alert("التصويت بدأ بالفعل.");
+  return;
+ }
+ if(!confirm("بدء التصويت لمدة 24 ساعة؟"))return;
+ state={start:Date.now(),end:Date.now()+24*60*60*1000,active:true};
+ saveState();
+}
+
+function stopVoting(){
+ if(!confirm("هل تريد إيقاف التصويت الآن؟"))return;
+ state.active=false;
+ saveState();
+}
+
+function resetVoting(){
+ if(!confirm("سيتم تصفير الأصوات وإعادة ضبط التصويت. هل أنت متأكد؟"))return;
+ people.forEach(p=>p.votes=0);
+ state={start:null,end:null,active:false};
+ voted=false;
+ localStorage.removeItem(VOTE_KEY);
+ savePeople();
+ saveState();
+}
+
+function votingOpen(){
+ return state.active && state.end && Date.now()<state.end;
+}
+
+function updateStatus(){
+ const status=document.getElementById("statusText");
+ const desc=document.getElementById("statusDesc");
+ const timer=document.getElementById("timer");
+
+ if(state.active && Date.now()>=state.end){
+  state.active=false;
+  localStorage.setItem(STATE_KEY,JSON.stringify(state));
+ }
+
+ if(votingOpen()){
+  status.textContent="التصويت مفتوح الآن";
+  desc.textContent=voted?"لقد استخدمت صوتك من هذا المتصفح":"اختر مرشحك المفضل";
+  const remaining=Math.max(0,state.end-Date.now());
+  const hours=Math.floor(remaining/3600000);
+  const minutes=Math.floor((remaining%3600000)/60000);
+  const seconds=Math.floor((remaining%60000)/1000);
+  timer.textContent=[hours,minutes,seconds].map(x=>String(x).padStart(2,"0")).join(":");
+ }else if(state.start){
+  status.textContent="انتهى التصويت";
+  desc.textContent="انتهت مدة المسابقة أو تم إيقافها";
+  timer.textContent="00:00:00";
+ }else{
+  status.textContent="التصويت لم يبدأ بعد";
+  desc.textContent="انتظر إعلان بدء التصويت";
+  timer.textContent="24:00:00";
+ }
+}
+
+function castVote(id){
+ if(!votingOpen()){
+  alert("التصويت غير مفتوح حالياً");
+  return;
+ }
+ if(voted || localStorage.getItem(VOTE_KEY)==="yes"){
+  alert("لقد صوّت من هذا المتصفح مسبقاً");
+  return;
+ }
+ const person=people.find(p=>p.id===id);
+ if(!person)return;
+ person.votes=(person.votes||0)+1;
+ voted=true;
+ localStorage.setItem(VOTE_KEY,"yes");
+ savePeople();
+ updateStatus();
+ alert("تم تسجيل صوتك في هذا المتصفح");
+}
+
+function previewImage(event){
+ const file=event.target.files[0];
+ const preview=document.getElementById("imagePreview");
+ if(!file){preview.style.display="none";return}
+ if(!file.type.startsWith("image/")){
+  alert("اختر صورة صحيحة");
+  event.target.value="";
+  return;
+ }
+ const reader=new FileReader();
+ reader.onload=e=>{
+  preview.src=e.target.result;
+  preview.style.display="block";
+ };
+ reader.readAsDataURL(file);
+}
+
+function addContestant(){
+ const name=document.getElementById("adminName").value.trim();
+ const username=document.getElementById("adminUser").value.trim();
+ const file=document.getElementById("adminImage").files[0];
+
+ if(!name||!username){
+  alert("أدخل اسم المرشح وحسابه");
+  return;
+ }
+
+ function finish(image){
+  people.push({id:Date.now(),name,username,image,votes:0});
+  try{
+   localStorage.setItem(KEY,JSON.stringify(people));
+   document.getElementById("adminName").value="";
+   document.getElementById("adminUser").value="";
+   document.getElementById("adminImage").value="";
+   document.getElementById("imagePreview").style.display="none";
+   render();
+   alert("تمت إضافة المرشح");
+  }catch(e){
+   people.pop();
+   alert("التخزين ممتلئ. استخدم صورة أصغر.");
+  }
+ }
+
+ if(file){
+  if(!file.type.startsWith("image/")||file.size>2*1024*1024){
+   alert("اختر صورة أقل من 2 ميغابايت");
+   return;
+  }
+  const reader=new FileReader();
+  reader.onload=e=>finish(e.target.result);
+  reader.readAsDataURL(file);
+ }else{
+  finish("");
+ }
+}
+
+function render(){
+ const cards=document.getElementById("cards");
+ const list=document.getElementById("adminList");
+ cards.innerHTML="";
+ list.innerHTML="";
+
+ const sorted=[...people].sort((a,b)=>(b.votes||0)-(a.votes||0));
+
+ sorted.forEach((p,i)=>{
+  const card=document.createElement("div");
+  card.className="card";
+
+  const img=document.createElement("img");
+  img.className="avatar";
+  img.alt="صورة "+p.name;
+  img.src=p.image||`https://placehold.co/100x100/292929/d8b66c?text=${i+1}`;
+
+  const name=document.createElement("h3");
+  name.textContent=p.name;
+
+  const handle=document.createElement("div");
+  handle.className="handle";
+  handle.textContent=p.username;
+
+  const count=document.createElement("div");
+  count.className="count";
+  count.textContent="الأصوات: "+(p.votes||0);
+
+  const button=document.createElement("button");
+  button.className="vote";
+  button.textContent=voted?"تم التصويت": "صوّت الآن";
+  button.disabled=!votingOpen()||voted;
+  button.onclick=()=>castVote(p.id);
+
+  card.append(img,name,handle,count,button);
+  cards.append(card);
+ });
+
+ people.forEach((p,i)=>{
+  const item=document.createElement("div");
+  item.className="admin-person";
+  const info=document.createElement("span");
+  info.textContent=p.name+" — "+p.username;
+
+  const del=document.createElement("button");
+  del.textContent="حذف";
+  del.onclick=()=>{
+   if(confirm("حذف هذا المرشح؟")){
+    people=people.filter(x=>x.id!==p.id);
+    savePeople();
+   }
+  };
+  item.append(info,del);
+  list.append(item);
+ });
+}
+
+render();
+updateStatus();
+setInterval(()=>{
+ updateStatus();
+ render();
+},1000);
+</script>
 </body>
 </html>
